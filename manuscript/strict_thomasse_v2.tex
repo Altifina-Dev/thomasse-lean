@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{hyperref}
+\hypersetup{unicode=true,colorlinks=true,allcolors=blue,pdfauthor={Frederic Folz},
+pdftitle={Equality in Thomasse's directed path bound}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Equality in Thomass\'e's directed path bound}
+\author{Frederic Folz\\[0.3em]
+\small Altifina Discovery Lab\\
+\small 66802 \"Uberherrn, Germany\\
+\small\href{mailto:research@altifina.com}{research@altifina.com}
+\quad\textbar\quad\href{https://altifina.com/research}{altifina.com/research}}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We classify the oriented graphs of minimum outdegree \(d\) whose longest directed path
+has only \(2d\) edges. We admit cycles one at a time beside a path until one admission
+increases the maximum number of covered vertices. Rotations then restrict which
+path ends can send arcs to the same vertex. Equality in the resulting degree
+bounds identifies a regular tournament that can be inserted whole.
+\end{abstract}
+
+\begin{theorem}\label{main}
+Let \(d\ge1\) be an integer. A nonempty finite or infinite oriented graph of minimum
+outdegree at least \(d\) has a simple directed path of \(2d+1\) edges unless it is a
+disjoint union of regular tournaments on \(2d+1\) vertices. In those unions the maximum
+path length is \(2d\).
+\end{theorem}
+Thomass\'e asked for \(2d\) edges~\cite{Th}. Cheng and Keevash proved the \(3d/2\)
+bound~\cite{CK}, and Ren, Xue and Yang obtained \(2d-o(d)\)~\cite{RXY}. The \emph{order}
+of a path or cycle counts vertices. In a regular tournament any prescribed vertex
+starts a Hamilton path (cf.~Camion~\cite{Camion}). Take a longest path from that
+vertex. An outside vertex receiving an arc from the path could be inserted after its
+last inneighbor there. The path therefore sends no arc outside, and balance across its
+cut forces it to span. Reverse all arcs for a prescribed end. Thus the exceptions
+attain equality, and an incident exterior arc gives the extra edge.
+
+A failure of the theorem reduces to a finite strong counterexample. From a vertex
+outside the isolated exceptional tournaments retain \(d\) outgoing arcs at each reached
+vertex. Finite branching makes the reachable graph finite, since its shortest paths have
+at most \(2d\) edges. A sink strong component has at least \(2d+1\) vertices by counting
+arcs. At that order it would be a regular tournament, isolated even in the original
+graph by the incident-arc observation, and hence would contain the chosen vertex. Thus
+the component has at least \(2d+2\) vertices.
+
+Among all degree parameters, choose a finite counterexample \(G\) with the fewest
+vertices. By the reduction it may be taken strong of order at least \(2d+2\).
+Its maximum path order \(N\) is at most
+\(2d+1\). The theorem holds on every nonempty proper induced subgraph. There, minimum
+outdegree \(a\) gives a path on at least \(2a+1\) vertices. We include \(a=0\) in the
+induction, since absence of an edge means a union of singletons.
+
+We work with one path and a family of disjoint cycles. Section~\ref{critical}
+chooses which cycles to allow so that at most \(N\) vertices can be covered,
+and proves a restriction on two paths entering the same vertex. Section~\ref{exterior}
+uses this restriction twice. First it separates the region reachable from the
+chosen cycle from a path outside that cycle. Then it gives a degree bound in a
+second region. Induction forces equality in both regions, supplying the arcs
+needed to cover \(N+1\) vertices.
+
+\section{The critical cycle}\label{critical}
+
+A packing consists of one nonempty path and any number of cycles, all vertex-disjoint.
+Its order counts all its vertices. A path enters a vertex if its end sends an arc there.
+
+\newpage
+Choose a vertex outside a longest path. For the next selection only, include that
+singleton in the list of cycles. Admit the cycles as
+residual pieces of a packing in decreasing order of size, breaking ties arbitrarily.
+With no cycles the maximum packing order is \(N\). By the last admission the chosen
+singleton can stand beside the longest path. Let \(K\), of order \(k\), be the first
+admission allowing a packing larger than \(N\). From now on only cycles admitted
+\emph{before} \(K\) are allowed. They are all genuine cycles. Every genuine cycle
+longer than \(k\) was admitted earlier, so every forbidden genuine cycle has order
+at most \(k\), regardless of the order of ties. All allowed packings now have order
+at most \(N\), but removing \(K\) from
+the packing that needed it leaves more than \(N-k\) vertices off \(K\). A traversal of
+a singleton uses its one vertex.
+
+In the first application of the next lemma, the set \(A\) consists of the vertices
+of \(K\). The competing path may leave \(K\), so we use the maximum order of an
+allowed packing outside \(K\). In the second application we enlarge \(A\) to contain
+the whole competing path. This lets us prescribe the packing order \(B\) outside \(A\).
+
+\begin{lemma}\label{entrance}
+Suppose each vertex of \(A\) starts a path of order \(k\) in \(A\), and \(B>N-k\). Let
+\(S\) be an inclusion-maximal vertex set off \(A\) partitioned into allowed cycles and
+leaving some path of order \(B-|S|>0\) off \(A\cup S\). For any such path \(Y\), mark
+its vertices and the targets of its end on \(S\). A path \(T\) of order at least \(k\)
+outside \(S\cup Y\) cannot enter a marked vertex if \(T\subseteq A\) or if \(B\)
+bounds the order of every allowed packing off \(A\).
+\end{lemma}
+\begin{proof}
+Suppose \(T\) enters a mark \(s\). For \(s\in S\), open its cycle at \(s\). For \(s\in
+Y\), take the suffix from \(s\) as the packing path beside \(S\). In either case the
+packing covers a set \(F\supseteq S\) and starts at \(s\). The unused prefix of \(Y\),
+of order \(B-|F|\), enters \(s\). It is nonempty because prepending \(T\) gives
+\(|F|\le N-k<B\). Denote this prefix again by \(Y\).
+
+A rotation uses an arc \(v\to t\) from the end of the packing path. If \(t\) is on
+a remaining cycle, delete the cycle arc \(u\to t\) and append the opened cycle by
+\(v\to t\). If \(t\ne s\) is on the path and \(v\to t\) closes its suffix to an
+allowed cycle, delete the path arc \(u\to t\) and keep the suffix as a cycle. In
+both cases \(u\) becomes the end and the packing still covers \(F\).
+
+Keep \(s,T\) fixed. Whenever a sequence of rotations permits an extension outside
+\(A\cup F\cup Y\cup T\), append that vertex and drop the first vertex of \(Y\).
+Each extension increases \(|F|\) by one. Throughout the construction,
+\[
+                    |F|+|Y|=B,\qquad |F|+|T|\le N .
+\]
+The first identity holds because \(Y\) loses one vertex each time \(F\) gains one.
+The inequality follows by prepending the fixed path \(T\). Thus \(|F|\le N-k<B\),
+so \(Y\) stays nonempty and its last vertex still sends an arc to \(s\). Eventually no sequence
+of rotations permits another extension. Fix this \(F\) and the remaining \(Y\).
+Let \(R\) consist of the current end and all ends obtainable from this packing by
+rotations alone.
+
+No end in \(R\) can send an arc into \(A\), since prepending \(Y\) and continuing in
+\(A\) would cover \(B+k>N\). A target on \(T\setminus A\) is also impossible under the
+bound off \(A\), since prepending \(Y\) then covers \(B+1\) with that target. Thus
+exterior targets are on \(Y\). For a suffix \(H\) starting at such a target, prepend
+\(T\) and append \(H\) to get \(|H|\le z=N-k-|F|\). If the packing path closed through
+\(H\) into an allowed cycle, the residual cycles would complete a partition of \(F\cup
+H\supsetneq S\). The unused prefix of \(Y\) has order \(B-|F\cup H|>0\), witnessing
+eligibility.
+
+Artificially close each packing path by giving its end \(v\) the successor \(s\).
+Together with the remaining cycles this defines a successor permutation on \(F\).
+In either rotation above the successors of \(v,u\) change from \(s,t\) to \(t,s\).
+Both ends belong to \(R\), so its set \(Q\) of successors is the same after every
+rotation, and \(s\in Q\). Every target \(t\) of \(v\) on a remaining cycle lies
+in \(Q\), since opening that cycle puts the predecessor of \(t\) in \(R\). The
+same holds for a target on the path whose suffix closes to an allowed cycle.
+Thus for a reached path \(P\) with end \(v\), every target outside \(Q\) closes
+a suffix of \(YP\) to a forbidden cycle, including the targets on \(Y\) considered
+above.
+
+Write \(r=|R|=|Q|\), \(j=|R\cap Q|\), and \(w=|F\setminus(R\cup Q)|\).
+If \(v\) has \(b>0\) such targets, then \(k\ge3\). They lie among at most \(k-2\)
+consecutive positions for suffixes of orders three to \(k\). The targets and their
+immediate successors occupy at most \(k-1\) positions together. An overlap is an
+adjacent pair of targets. Its first vertex is outside \(Q\). If it lies on \(F\),
+it is also outside \(R\), since its successor is outside \(Q\). At most \(z\) such
+first vertices lie on \(Y\). Hence
+\[
+                    2b\le k-1+w+z ,
+\]
+also for \(b=0\). When \(j>0\), orientation gives some vertex of the intersection at
+most \(r-(j+1)/2\) targets in \(Q\). Its degree gives \(2d\le 2r-j-1+k-1+w+z=N-2\).
+
+When \(j=0\), at most \(r\) targets lie in \(Q\). The bound so far is
+\[
+                 2d\le 2r+k-1+w+z=N-1 .
+\]
+We need to save one. Since \(s\in Q\) and \(v\in R\), the path has a penultimate
+vertex \(u\). Its successor \(v\) lies outside \(Q\), so \(u\notin R\).
+The arc \(u\to v\) rules out \(v\to u\). If \(u\in Q\), at most \(r-1\)
+targets lie in \(Q\), saving two. Otherwise \(u\) is counted in \(w\) but cannot
+start an adjacent pair of targets, so \(w-1\) suffices. In either case
+\(2d\le N-2\), contradicting \(N\le 2d+1\).
+\end{proof}
+
+\section{Separating the exterior}\label{exterior}
+
+Choose a maximum packing off \(K\) with as many vertices as possible on its cycles.
+Their union \(S\) and the remaining path \(Y\) qualify for Lemma~\ref{entrance} with
+\(A=K\) and \(B=|S|+|Y|>N-k\). Write \(n=|S|\), let \(w\) end \(Y\), and let \(U\) be
+the vertices reachable from \(K\) off \(S\). Suppose a path from \(K\) reaches a
+mark while avoiding \(S\) before that mark. Stop at the first mark. Traverse all
+of \(K\), ending at its last vertex on this path, then follow the path to the
+predecessor of the mark. This gives a path of order at least \(k\) off \(S\cup Y\) entering
+the mark, contrary to the lemma since \(B\) bounds all allowed packings off \(K\).
+Thus \(U\) is disjoint from \(Y\). Let \(M\) be the out-neighbours of vertices of
+\(U\) outside \(U\). Reachability gives \(M\subseteq S\), and the end \(w\) sends
+no arc to \(M\), since such an arc would mark its target.
+
+The targets of \(w\) off \(S\) lie on \(Y\), since a fresh target increases \(B\) and
+entry into \(K\) exceeds \(N\). It has fewer than \(k\) such targets. Otherwise its
+earliest target closes a suffix longer than \(k\), which could join \(S\) with the
+unused prefix as witness. If the prefix were empty, the new union could stand beside
+\(K\). Consequently \(d\le n-|M|+k-1\). Every vertex of \(U\) has internal outdegree
+at least
+\[
+                 a=d-|M|\ge N-n-k\ge0,
+\]
+where \(K\) beside \(S\) gives the last inequality. A sink component of \(U\) disjoint
+from \(K\) would allow a route through \(K\) to its first vertex, then a maximal path
+inside the sink on at least \(N-n-k+1\) vertices. This exceeds \(N\) beside \(S\).
+The component containing \(K\) reaches every vertex of \(U\), so any other
+component would lead to a sink disjoint from \(K\). Hence \(U\) is strong.
+
+Apply the lemma with \(A=U\), where each vertex can reach and then traverse \(K\),
+and \(B=N-k+1\). Truncating \(Y\) shows that \(S\) qualifies. Extend \(S\) to an
+inclusion-maximal eligible union \(E\). Put \(x=N-|E|\ge k\), \(q=x-k+1\), and
+\(W=G-(U\cup E)\). Any \(q\)-vertex path in \(W\) is a witness for \(E\), since
+\(q=B-|E|\). If its end sent an arc to \(m\in M\subseteq S\subseteq E\), then
+\(m\) would be marked. Choose \(u\in U\) with \(u\to m\). Traverse \(K\), ending
+where a shortest path in \(U\) from \(K\) to \(u\) starts, and follow that path to \(u\).
+This second path lies in \(U\), has order at least \(k\), and enters the same
+mark \(m\), contrary to the lemma. Nor can the end of the path in \(W\) send an
+arc into \(U\), since continuing through \(K\) would cover more than \(N\) vertices
+beside \(E\). It therefore has at least \(b=d-|E\setminus M|\) out-neighbours in \(W\).
+
+Every path off \(E\) has order at most \(x\), so induction in \(U\) gives
+\(2a\le x-1\). Since \(a+b=2d-|E|\ge x-1\), we have \(b\ge a\).
+Also \(S\subseteq E\) gives \(a\ge N-n-k\ge x-k=q-1\).
+
+\newpage
+Find a nonempty set \(V\) closed under successors in \(W\) whose vertices all end
+\(q\)-vertex paths there. For \(q=1\) take \(W\). Otherwise extend a \(q\)-vertex path
+maximally. Its end still ends such a path, so its earliest target closes a cycle of
+order at least \(b+1\ge q\). Take all vertices reachable from the cycle in \(W\),
+using a traversal and a shortest connector to reach each as a path end.
+
+Each vertex of \(V\) ends a \(q\)-vertex path in \(W\), so it has at least
+\(b\) out-neighbours in \(W\). Since \(V\) is closed under successors in \(W\),
+all these out-neighbours lie in \(V\). Thus \(\delta^+(G[V])\ge b\).
+Induction in \(V\) gives \(2b+1\le x\). We now have
+\[
+       a\le (x-1)/2,\qquad b\le (x-1)/2,\qquad a+b\ge x-1 .
+\]
+The two upper bounds add to \(x-1\), so equality holds in each and \(a=b=(x-1)/2\).
+Neither region has a path on \(x+1\) vertices, since both lie off \(E\). The
+induction hypothesis at this degree therefore makes each a disjoint union of
+regular tournaments of order \(x\), including singletons when \(x=1\). Since
+\(U\) is strongly connected, it consists of a single such tournament.
+
+Each vertex of \(U\) has exactly
+\(a\) out-neighbours in \(U\), so it must send an arc to every vertex of \(M\) to
+attain degree \(d=a+|M|\). Each \(z\in V\) has exactly \(b\) out-neighbours in
+\(V\). By closure in \(W\) and the restrictions on ends of \(q\)-vertex paths,
+its other out-neighbours lie in \(E\setminus M\). It must send an arc to every
+vertex there to attain degree \(d=b+|E\setminus M|\).
+
+No arc goes from \(W\) to \(U\), since its tail could precede a spanning path of
+\(U\) and exceed \(x\). Fix \(z\in V\). By strong connectivity some arc enters
+\(U\) from outside, so its tail \(v\) lies in \(E\). Let \(s\) follow \(v\) on
+its cycle. If \(s\in
+M\), insert a spanning path of \(U\) between \(v\) and \(s\) and keep \(z\) as a
+singleton path. The enlarged cycle is allowed because its order exceeds \(x\ge k\).
+Otherwise start at \(z\), open that cycle at \(s\), and continue from \(v\) through
+\(U\). Keeping the other cycles gives \(|E|+x+1=N+1\) vertices in either case.
+
+\section*{Research context}
+This paper is an outcome of research at Altifina Discovery Lab. Its
+framework coordinates AI agents in a shared research workspace under
+human guidance. The proof and its internal mathematical checks used
+OpenAI GPT-6. Earlier investigations of marked paths also involved
+Anthropic Claude. Its version is unrecorded. Independent human specialist
+review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{Th} B.~Mohar, Graph Theory 2005 at Oberwolfach, Part 1,
+Problem 1, proposed by S.~Thomass\'e (2005).
+\href{https://www.sfu.ca/~mohar/Problems/P0501Oberwolfach1.html}{Problem record}.
+\bibitem{Camion} P.~Camion, Chemins et circuits hamiltoniens des graphes
+complets, \emph{C. R. Acad. Sci. Paris} \textbf{249} (1959), 2151--2152.
+\bibitem{CK} Y.~Cheng and P.~Keevash, On the length of directed paths in
+digraphs, \emph{SIAM J. Discrete Math.} \textbf{38} (2024), 3134--3139.
+\href{https://doi.org/10.1137/24M1648375}{Published article}.
+\bibitem{RXY} X.~Ren, Y.~Xue and A.~Yang, An asymptotic form of
+Thomass\'e's directed path conjecture (2026).
+\href{https://arxiv.org/abs/2611.29486}{arXiv:2611.29486}.
+\end{thebibliography}
+\end{document}
