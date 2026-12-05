@@ -1,0 +1,44 @@
+{
+  "compiler": "Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "modules": {
+    "Thomasse.Admission": "de85d1296a87b522a8f6ee2d728a3655b61c03e5fa92b85c2d42cefb3fe34fd2",
+    "Thomasse.Basic": "8b44ea2f46f92b4ca73383a1fc822a23d23f463baabf3d69ac48967d48c02df1",
+    "Thomasse.EndRegion": "640ff4418a5de753bbb01db34c8587cd8029163d3bf63ea33eaae34fbafaae4d",
+    "Thomasse.Exterior": "c801a6ed0e6c0aae00ebb37b102a48fda0b8bedd2c2c4f43eddb318204106a85",
+    "Thomasse.Finish": "793c91f8de1637ea273a2491f115b19c91f56a2bed266721bc749b9f3397ee34",
+    "Thomasse.FiniteCore": "ac3623313dabb0022f927e4101eb9ab8f5c12920de436ca869e4281608b06fbe",
+    "Thomasse.FirstConnectivity": "3174b4ad5c6c55bce2b5515990d76dceb0fef335cf6817c1418d234db6f40f77",
+    "Thomasse.FirstCount": "a30b5665f7c76cdd3988c3b6f2639048cbd632dc2754ad05ef12b28580576d6c",
+    "Thomasse.FirstExterior": "e10b84af9a2098f45887740083ca8f1a89322eea46f11ebabccb9c2de81e6bdb",
+    "Thomasse.FirstRegion": "b2c281624ac05600112157fc4f297befbf67beaca2039c1cc635ac1825a56944",
+    "Thomasse.InductiveBounds": "c63b54d8826d9c333ed834d4499f797fe4adf1aafe495cc16de9ba71a323bf32",
+    "Thomasse.Marked": "e5e6678596ce9b99bbef2114eccec8e4bbf09c08e3bd049d062de6e22e7b6e81",
+    "Thomasse.MarkedDefinitions": "5930b2297c8b34495f8c329a12723c4c49b504397b7eb997e91fe4399df82c61",
+    "Thomasse.MarkedTerminal": "1495448d47cd48903466583118fcba79a65b8983e5885ccd38b31ca6f846df62",
+    "Thomasse.NoEntrance": "0a6261b905a99a0b49fd43317ee04308c4d9f7fab826dd068e5f51531fb5c6b1",
+    "Thomasse.Reduction": "92154fa5eaad5b6f5fe69e3421fdefbb8ee4b9c017e4ade70fa49b65440a1947",
+    "Thomasse.Rotations": "668ab38410af8ec2f84cb24504db49d294864b00cd8bb0f0c4c8e79509e78250",
+    "Thomasse.RotationSuffix": "f5094233c313ceec32c462ee98c6daff52890d7a5507eaeffbb0334ebc3b1425",
+    "Thomasse.SecondExterior": "597a7baa6aeb5b59b26a374756fad06bb14c6c001815a2eac72a9086a822e148",
+    "Thomasse.Splice": "4090bd72ad23de237c44bb677b6e5f36d0cdf7900b4460b1482d489e376167bf",
+    "Thomasse.Strong": "9c86b65178765133fa522f3e009813d2a75612f75f63bc9ad3d9508e09bf1290",
+    "Thomasse.TerminalJoin": "a298681c69da99b75ee02969f35a57e565ebc4335680bb882fb20699b02c2159",
+    "Thomasse.Tournament": "b26ffead5c11695671f49543a4221dd892b786e570906b4f85ce7d2b66f3f700",
+    "Thomasse": "a38e2b1927bc5ef36ec3d3781a921f817d52a717de937c019fbe4e4693593ac7",
+    "Audit": "59503ff5f78ac8b0332174f91b5d7c5c5fe863f5f24c721ac789d989db52eadb"
+  },
+  "combined_source_sha256": "4c7de22d2c2cfc8a1f3fc9e9b8687dc5b3e10747d4270cfd5a9db2cf2b43daad",
+  "project_module_imports_in_combined_source": 0,
+  "axioms": {
+    "Thomasse.strict_thomasse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Thomasse.thomasse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
