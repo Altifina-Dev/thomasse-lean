@@ -1,6 +1,6 @@
 # Scope of the Lean formalization
 
-An independent source comparison found that `Thomasse.strict_thomasse` states Theorem 1 of the manuscript for every positive integer degree. The Lean theorem also covers degree zero, the singleton case used in the manuscript's induction. [Manuscript](../reader_revision/strict_thomasse_v2.tex) · [Public theorems](Thomasse.lean)
+An independent source comparison found that `Thomasse.strict_thomasse` states Theorem 1 of the manuscript for every positive integer degree. The Lean theorem also covers degree zero, the singleton case used in the manuscript's induction. [Public theorems](Thomasse.lean)
 
 - **Host and degree.** The vertex type is arbitrary and nonempty. The arc relation is asymmetric, which excludes loops and opposite arcs while permitting nonadjacent pairs. At each vertex, `MinOut arc d` asks for a set of exactly `d` distinct out-neighbours. Further out-neighbours are unrestricted, including infinitely many. The public theorem has no finiteness, decidability or connectivity hypothesis. [Definitions](Thomasse/Basic.lean)
 - **Path and length.** A witness for `HasPath arc n` is a nonempty list of distinct vertices, with an arc from each vertex to the next and exactly `n + 1` entries. Thus the first alternative gives exactly `2*d + 1` edges. The ordinary corollary takes a prefix in this case and uses attainment in the exceptional case. [Definitions](Thomasse/Basic.lean) · [Prefix lemma](Thomasse/FiniteCore.lean) · [Corollary](Thomasse.lean)

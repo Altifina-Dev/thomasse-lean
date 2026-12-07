@@ -1,6 +1,6 @@
 # Thomassé’s directed path theorem in Lean 4
 
-The public declarations are `Thomasse.strict_thomasse` and `Thomasse.thomasse`. The former classifies equality. The latter gives the original lower bound of \(2d\) edges. The host can be finite or infinite, and vertices may have infinite outdegree. The arc relation, degree condition, simple path and exceptional graphs are defined in the project. [Theorems](Thomasse.lean) · [Definitions](Thomasse/Basic.lean) · [Independent scope comparison](SCOPE.md) · [Four-page manuscript](../reader_revision/strict_thomasse_v2.pdf)
+The public declarations are `Thomasse.strict_thomasse` and `Thomasse.thomasse`. The former classifies equality. The latter gives the original lower bound of \(2d\) edges. The host can be finite or infinite, and vertices may have infinite outdegree. The arc relation, degree condition, simple path and exceptional graphs are defined in the project. [Theorems](Thomasse.lean) · [Definitions](Thomasse/Basic.lean) · [Independent scope comparison](SCOPE.md)
 
 ## Reproduce the check
 
@@ -27,3 +27,7 @@ For a second check, run `lake env python verify.py` with Python 3.10 or later. T
 | Grow the packing while retaining the two incoming paths, then apply the count at a maximal support | [Marked states](Thomasse/Marked.lean) · [Terminal path](Thomasse/MarkedTerminal.lean) · [Entrance lemma](Thomasse/NoEntrance.lean) |
 | Apply the entrance lemma twice and find the closed region in which every vertex ends a sufficiently long path | [First region](Thomasse/FirstExterior.lean) · [Second application](Thomasse/SecondExterior.lean) · [Closed region](Thomasse/EndRegion.lean) |
 | Apply induction inside both regions, obtain equality, and insert the tournament | [Degree bounds](Thomasse/InductiveBounds.lean) · [Equality](Thomasse/Finish.lean) · [Splice](Thomasse/Splice.lean) |
+
+## Repository history
+
+The first commit contains the exact Lean project tree from source commit `a870322d54a07cf221442731460e459e4951b4e2`. It preserves both the author and committer timestamps of 5 December 2026 at 07:04:39 CET. The Lean verification recorded above took place on 27 November 2026.
