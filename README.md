@@ -4,7 +4,7 @@ If every vertex of a nonempty oriented graph has at least $d$ out-neighbours, th
 
 The stronger theorem, `Thomasse.strict_thomasse`, determines exactly when one more edge is possible. There is a directed path of $2d+1$ edges unless the graph is a disjoint union of regular tournaments on $2d+1$ vertices. In each such tournament every pair of vertices is joined in one direction, each vertex has exactly $d$ out-neighbours, and a longest path visits all $2d+1$ vertices. [Definitions](Thomasse/Basic.lean) · [Scope of the formalization](SCOPE.md)
 
-This Lean formalization follows the 27 November 2026 draft of *Equality in Thomassé’s directed path bound*. The November proof and its internal mathematical checks used OpenAI GPT-6 under human guidance at Altifina Discovery Lab.
+This Lean formalization follows the 27 November 2026 draft of [*Equality in Thomassé’s directed path bound*](manuscript/strict_thomasse_v2.pdf). The November proof and its internal mathematical checks used OpenAI GPT-6 under human guidance at Altifina Discovery Lab.
 
 ## Reproduce the check
 
